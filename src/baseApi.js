@@ -5,7 +5,7 @@ const {
   getAuthorizationCode,
   getBearerToken,
 } = require("./woohooAuth");
-const { getCategories } = require("./woohoApi");
+const {  proxyRequest } = require("./woohoApi");
 
 
 //Auth api
