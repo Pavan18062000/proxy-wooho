@@ -44,7 +44,7 @@ const proxyRequest = async (req, res, clientSecret) => {
             data: body,
             headers: {
                 "Content-Type": "application/json",
-                "Accept": "application/json",
+                "Accept": "*/*",
                 "Authorization": authorizationHeader,
                 "dateAtClient": dateAtClient,
                 "signature": signature
