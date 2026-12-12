@@ -15,8 +15,8 @@ router.post("/rest/oauth2/token", getBearerToken);
 
 //Categories api
 router.all("/rest/v3/*path", (req, res) => {
-    console.log(req.headers);
-    return proxyRequest(req, res,  req.headers.clientSecret);
+   
+    return proxyRequest(req, res,req.headers["clientsecret"]);
 });
 
 module.exports = router;
