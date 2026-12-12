@@ -4,8 +4,8 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start:qa": "node src/ServerQA.js",
-    "start:prod": "node src/serverPROD.js"
+    "start:qa": "node serverQA.js",
+    "start:prod": "node serverPROD.js"
   },
   "keywords": [],
   "author": "",
