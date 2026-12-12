@@ -2,6 +2,7 @@ const axios = require("axios");
 const { generateSignature } = require("./signatureUtil");
 
 const proxyRequest = async (req, res, clientSecret) => {
+    console.log(clientSecret)
     try {
 
         const path = req.originalUrl;
