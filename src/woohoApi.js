@@ -22,7 +22,15 @@ const proxyRequest = async (req, res, clientSecret) => {
         const dateAtClient = new Date().toISOString();
 
         // Authorization header
+        // const authorizationHeader = req.headers.authorization;
+
         const authorizationHeader = req.headers.authorization;
+
+        const formattedAuthorization = authorizationHeader
+        ? authorizationHeader.startsWith("Bearer ")
+        ? authorizationHeader
+        : `Bearer ${authorizationHeader}`
+        : undefined;
 
         // Generate signature
         const signature = generateSignature(
@@ -38,7 +46,7 @@ const proxyRequest = async (req, res, clientSecret) => {
         console.log("Method        :", method);
         console.log("Target URL    :", targetUrl);
         console.log("DateAtClient  :", dateAtClient);
-        console.log("Authorization :", authorizationHeader);
+        console.log("Authorization :", formattedAuthorization);
         console.log("Signature     :", signature);
         console.log("========================================");
 
@@ -51,7 +59,7 @@ const proxyRequest = async (req, res, clientSecret) => {
                 "Content-Type": "application/json",
                 "Accept": "*/*",
                 ...(authorizationHeader
-                    ? { "Authorization": authorizationHeader }
+                    ? { "Authorization": formattedAuthorization }
                     : {}),
                 "dateAtClient": dateAtClient,
                 "signature": signature
