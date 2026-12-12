@@ -3,6 +3,7 @@ const axios = require("axios");
 const getAuthorizationCode = async (req, res) => {
   try {
     const { clientId, username, password } = req.body;
+    console.log(req.baseOAuthUrl}/oauth2/verify);
 
     const response = await axios.post(
       `${req.baseOAuthUrl}/oauth2/verify`,
