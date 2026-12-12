@@ -1,26 +1,30 @@
+
 const axios = require("axios");
 const { generateSignature } = require("./signatureUtil");
 
 const proxyRequest = async (req, res, clientSecret) => {
-    console.log(clientSecret)
     try {
 
+        // Build target URL
         const path = req.originalUrl;
-
-        const targetUrl = `${req.baseOAuthUrl}${path}`;
+        const targetUrl = new URL(path, req.baseOAuthUrl).toString();
 
         const method = req.method.toUpperCase();
 
-        const body = req.body && Object.keys(req.body).length
-            ? req.body
-            : undefined;
+        // GET requests should not contain a request body
+        const body = method !== "GET" &&
+            req.body &&
+            Object.keys(req.body).length > 0
+                ? req.body
+                : undefined;
 
-        const dateAtClient = new Date()
-            .toISOString()
-            .replace(/\.(\d{3})Z$/, ".$1Z");
+        // Client date
+        const dateAtClient = new Date().toISOString();
 
+        // Authorization header
         const authorizationHeader = req.headers.authorization;
 
+        // Generate signature
         const signature = generateSignature(
             method,
             targetUrl,
@@ -38,19 +42,25 @@ const proxyRequest = async (req, res, clientSecret) => {
         console.log("Signature     :", signature);
         console.log("========================================");
 
+        // Forward request to Woohoo
         const response = await axios({
-            method: method,
+            method,
             url: targetUrl,
-            data: body,
+            ...(body !== undefined ? { data: body } : {}),
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "*/*",
-                "Authorization": authorizationHeader,
+                ...(authorizationHeader
+                    ? { "Authorization": authorizationHeader }
+                    : {}),
                 "dateAtClient": dateAtClient,
                 "signature": signature
             },
             validateStatus: () => true
         });
+
+        console.log("Woohoo Response Status:", response.status);
+        console.log("Woohoo Response Data:", response.data);
 
         return res
             .status(response.status)
