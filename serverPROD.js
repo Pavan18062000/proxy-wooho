@@ -10,7 +10,7 @@ app.use((req, res, next) => {
   next();
 });
 
-console.log("URL-SET : "+ req.baseOAuthUrl = process.env.PROD_BASE_URL);
+console.log("URL-SET : "+  process.env.PROD_BASE_URL);
 
 app.use("/", require("./src/baseApi"));
 
