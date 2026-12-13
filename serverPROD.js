@@ -10,6 +10,8 @@ app.use((req, res, next) => {
   next();
 });
 
+console.log("URL-SET : "+ req.baseOAuthUrl = process.env.PROD_BASE_URL);
+
 app.use("/", require("./src/baseApi"));
 
 const PORT = process.env.PROD_PORT;
