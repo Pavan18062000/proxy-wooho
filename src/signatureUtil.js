@@ -68,7 +68,8 @@ function generateSignature(
         String(requestBody).trim() !== '' &&
         upperMethod !== 'GET'
     ) {
-        const parsed = JSON.parse(String(requestBody).trim());
+        // const parsed = JSON.parse(String(requestBody).trim());
+        const parsed = typeof requestBody === 'string'? JSON.parse(requestBody) : requestBody;
         const sortedCompactJson = JSON.stringify(deepSort(parsed));
         const encodedBody = rfc3986Encode(sortedCompactJson);
         baseString = `${baseString}&${encodedBody}`;
